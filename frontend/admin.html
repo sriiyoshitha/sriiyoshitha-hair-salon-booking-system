@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+h1{
+background:#d63384;
+color:white;
+padding:15px;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:80%;
+background:white;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+th,td{
+padding:12px;
+border:1px solid #ddd;
+}
+
+th{
+background:#d63384;
+color:white;
+}
+
+tr:hover{
+background:#f1f1f1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📊 yoshitha hair Salon Admin Dashboard</h1>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Date</th>
+<th>Service</th>
+</tr>
+</thead>
+
+<tbody id="data"></tbody>
+
+</table>
+
+<script>
+
+async function loadData(){
+
+let res = await fetch("http://localhost:5000/api/bookings");
+let data = await res.json();
+
+let rows = "";
+
+data.forEach(item => {
+rows += `
+<tr>
+<td>${item.name}</td>
+<td>${item.date}</td>
+<td>${item.service}</td>
+</tr>
+`;
+});
+
+document.getElementById("data").innerHTML = rows;
+
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>

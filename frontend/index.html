@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sri Yoshitha Hair Salon</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#fff5f7;
+    text-align:center;
+}
+header{
+    background:#d63384;
+    color:white;
+    padding:20px;
+}
+form{
+    background:white;
+    padding:20px;
+    margin:20px auto;
+    width:300px;
+    border-radius:10px;
+}
+input, select {
+    width: 100%;
+    height: 42px;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+}
+button{
+    background:#d63384;
+    color:white;
+    padding:10px;
+    border:none;
+    width:100%;
+    cursor:pointer;
+}
+button:hover{
+    background:#b02a6f;
+}
+#bookingList div{
+    background:white;
+    margin:10px;
+    padding:10px;
+    border-radius:10px;
+}
+img{
+    margin:5px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Sri Yoshitha Hair Salon</h1>
+</header>
+
+<h2>Book Appointment</h2>
+
+<form onsubmit="return bookAppointment(event)">
+<input type="text" id="name" placeholder="Name">
+<input type="date" id="date">
+
+<select id="service">
+<option value="">Select Service</option>
+<option>Hair Cut</option>
+<option>Hair Coloring</option>
+<option>Hair Spa</option>
+</select>
+
+<button type="submit">Book Now</button>
+</form>
+
+<h2>Gallery</h2>
+
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=250&h=150&fit=crop">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=250&h=150&fit=crop">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=250&h=150&fit=crop">
+
+<h2>All Bookings</h2>
+<div id="bookingList"></div>
+
+<script>
+
+// SAVE DATA
+async function bookAppointment(e){
+
+e.preventDefault(); // 🔥 IMPORTANT FIX
+
+let name = document.getElementById("name").value.trim();
+let date = document.getElementById("date").value;
+let service = document.getElementById("service").value;
+
+if(name === "" || date === "" || service === ""){
+    alert("Fill all fields");
+    return;
+}
+
+try{
+
+let res = await fetch("http://localhost:5000/api/bookings/add", {
+    method:"POST",
+    headers:{
+        "Content-Type":"application/json"
+    },
+    body: JSON.stringify({name, date, service})
+});
+
+let data = await res.json();
+
+alert("Saved ✅");
+
+// Clear form
+document.getElementById("name").value = "";
+document.getElementById("date").value = "";
+document.getElementById("service").value = "";
+
+// Reload bookings
+loadBookings();
+
+}catch(err){
+console.error(err);
+alert("Error saving booking");
+}
+}
+
+
+// LOAD DATA
+async function loadBookings(){
+
+try{
+
+let res = await fetch("http://localhost:5000/api/bookings/all");
+let data = await res.json();
+
+let output = "";
+
+
+data.forEach(b => {
+output += `
+<div>
+<h3>${b.name}</h3>
+<p>${b.service}</p>
+<p>${new Date(b.date).toLocaleDateString()}</p>
+</div>
+`;
+});
+
+document.getElementById("bookingList").innerHTML = output;
+
+}catch(err){
+console.error(err);
+}
+
+}
+
+// AUTO LOAD
+loadBookings();
+
+</script>
+
+</body>
+</html>
