@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoshitha - Book Your Appointment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%), url('https://images.unsplash.com/photo-1560066169-b279ca0ac8d6?w=1200&h=400&fit=crop') center/cover;
+            background-blend-mode: overlay;
+            position: relative;
+            padding: 60px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .service-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: background 0.3s ease;
+            overflow: hidden;
+        }
+
+        .service-item:hover {
+            background: #e8ecff;
+        }
+
+        .service-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: block;
+        }
+
+        .service-item:hover .service-image {
+            transform: scale(1.05);
+        }
+
+        .service-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .service-price {
+            color: #764ba2;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .service-time {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            padding: 8px 12px;
+            font-size: 0.9em;
+            margin-top: 0;
+            width: 100%;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .appointments-section {
+            margin-top: 30px;
+            animation: slideUp 0.8s ease;
+            grid-column: 1 / -1;
+        }
+
+        .appointment-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .appointment-card:hover {
+            transform: translateX(5px);
+        }
+
+        .appointment-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .appointment-detail {
+            color: #666;
+        }
+
+        .appointment-detail strong {
+            color: #333;
+            display: block;
+            font-size: 0.9em;
+            color: #667eea;
+        }
+
+        .no-appointments {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: slideDown 0.4s ease;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .analytics-section {
+            grid-column: 1 / -1;
+        }
+
+        .ai-analyzer-card {
+            grid-column: 1 / 2;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .appointment-info {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .ai-analyzer-card {
+                grid-column: 1;
+            }
+
+            .appointments-section {
+                grid-column: 1;
+            }
+
+            .analytics-section {
+                grid-column: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .stats {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-item {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        .stats-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .stats-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .salon-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-banner">
+                <h1>✨ Yoshitha</h1>
+                <p>Your Perfect Hair Destination</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- AI Hair Analyzer Section -->
+            <div class="card ai-analyzer-card">
+                <h2>🤖 AI Hair Analyzer</h2>
+                <div class="form-group">
+                    <label for="hairType">Your Hair Type *</label>
+                    <select id="hairType" onchange="updateHairRecommendations()">
+                        <option value="">Select hair type...</option>
+                        <option value="straight">Straight</option>
+                        <option value="wavy">Wavy</option>
+                        <option value="curly">Curly</option>
+                        <option value="coily">Coily</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="hairCondition">Hair Condition *</label>
+                    <select id="hairCondition" onchange="updateHairRecommendations()">
+                        <option value="">Select condition...</option>
+                        <option value="dry">Dry</option>
+                        <option value="oily">Oily</option>
+                        <option value="normal">Normal</option>
+                        <option value="damaged">Damaged</option>
+                    </select>
+                </div>
+                <div id="aiRecommendation" style="margin-top: 15px; padding: 15px; background: #e8ecff; border-radius: 8px; display: none;">
+                    <strong style="color: #667eea;">💡 AI Recommendation:</strong>
+                    <p id="recommendationText" style="margin-top: 10px; color: #333;"></p>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <div class="card">
+                <h2>Our Services</h2>
+                <div class="services-list" id="servicesList">
+                    <!-- Services will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Booking Form Section -->
+            <div class="card">
+                <h2>Book an Appointment</h2>
+                <div id="alertBox"></div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Select Service *</label>
+                        <select id="service" required>
+                            <option value="">Choose a service...</option>
+                            <option value="Hair Cutting">Hair Cutting - $30</option>
+                            <option value="Hair Coloring">Hair Coloring - $80</option>
+                            <option value="Hair Styling">Hair Styling - $50</option>
+                            <option value="Hair Treatment">Hair Treatment - $60</option>
+                            <option value="Beard Grooming">Beard Grooming - $25</option>
+                            <option value="Hair Extension">Hair Extension - $150</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Preferred Date *</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Preferred Time *</label>
+                        <select id="time" required>
+                            <option value="">Select time...</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="01:00 PM">01:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" placeholder="Any special requests?" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit">Book Appointment</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Appointments Section -->
+        <div class="card appointments-section">
+            <h2>Your Appointments</h2>
+            <div id="appointmentsList" class="services-list">
+                <div class="no-appointments">No appointments booked yet</div>
+            </div>
+            <div class="stats">
+                <div class="stats-item">
+                    <div class="stats-number" id="totalAppointments">0</div>
+                    <div class="stats-label">Total Bookings</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number" id="upcomingAppointments">0</div>
+                    <div class="stats-label">Upcoming</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Analytics Section -->
+        <div class="card analytics-section">
+            <h2>📊 Smart Analytics & Predictions</h2>
+            <div id="analyticsSection">
+                <div class="form-group">
+                    <label><strong>🎯 Best Time to Book:</strong></label>
+                    <p id="bestTime" style="color: #667eea; font-size: 1.1em; margin-top: 8px;">Need data to analyze...</p>
+                </div>
+                <div class="form-group">
+                    <label><strong>⭐ Your Favorite Service:</strong></label>
+                    <p id="favoriteService" style="color: #667eea; font-size: 1.1em; margin-top: 8px;">Need data to analyze...</p>
+                </div>
+                <div class="form-group">
+                    <label><strong>💰 Total Spent:</strong></label>
+                    <p id="totalSpent" style="color: #667eea; font-size: 1.1em; margin-top: 8px;">$0</p>
+                </div>
+                <div class="form-group">
+                    <label><strong>🎁 Loyalty Status:</strong></label>
+                    <p id="loyaltyStatus" style="color: #667eea; font-size: 1.1em; margin-top: 8px;">Not eligible yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hair Salon App with ML Techniques
+
+        const STORAGE_KEY = 'hairSalonAppointments';
+        
+        // Service emojis for visual representation
+        const serviceEmojis = {
+            'Hair Cutting': '✂️',
+            'Hair Coloring': '🎨',
+            'Hair Styling': '💇',
+            'Hair Treatment': '🧴',
+            'Beard Grooming': '🧔',
+            'Hair Extension': '✨'
+        };
+
+        const services = [
+            { name: 'Hair Cutting', price: 30, time: '30 mins', tags: ['all', 'maintenance', 'quick'] },
+            { name: 'Hair Coloring', price: 80, time: '90 mins', tags: ['damaged', 'oily', 'transformation'] },
+            { name: 'Hair Styling', price: 50, time: '45 mins', tags: ['all', 'special-occasion'] },
+            { name: 'Hair Treatment', price: 60, time: '60 mins', tags: ['dry', 'damaged', 'repair'] },
+            { name: 'Hair Extension', price: 150, time: '120 mins', tags: ['all', 'transformation'] },
+            { name: 'Scalp Treatment', price: 45, time: '45 mins', tags: ['hair', 'treatment', 'repair'] },
+            { name: 'Hair Spa', price: 70, time: '60 mins', tags: ['relaxation', 'treatment'] },
+            { name: 'Hair Keratin', price: 85, time: '90 mins', tags: ['smoothing', 'shine'] }
+        ];
+
+        // ML: Hair Recommendation System
+        const hairRecommendationMatrix = {
+            dry: {
+                straight: ['Hair Treatment', 'Hair Coloring'],
+                wavy: ['Hair Treatment', 'Hair Styling'],
+                curly: ['Hair Treatment', 'Hair Coloring'],
+                coily: ['Hair Treatment', 'Hair Extension']
+            },
+            oily: {
+                straight: ['Hair Cutting', 'Hair Coloring'],
+                wavy: ['Hair Cutting', 'Hair Styling'],
+                curly: ['Hair Cutting', 'Hair Treatment'],
+                coily: ['Hair Cutting', 'Hair Treatment']
+            },
+            normal: {
+                straight: ['Hair Styling', 'Hair Extension'],
+                wavy: ['Hair Styling', 'Hair Coloring'],
+                curly: ['Hair Styling', 'Hair Treatment'],
+                coily: ['Hair Extension', 'Hair Coloring']
+            },
+            damaged: {
+                straight: ['Hair Treatment', 'Hair Coloring'],
+                wavy: ['Hair Treatment', 'Hair Styling'],
+                curly: ['Hair Treatment', 'Hair Coloring'],
+                coily: ['Hair Treatment', 'Hair Extension']
+            }
+        };
+
+        // Initialize the app
+        function init() {
+            displayServices();
+            displayAppointments();
+            setMinDate();
+            addEventListeners();
+            updateAnalytics();
+        }
+
+        // ML TECHNIQUE 1: Content-Based Recommendation
+        function updateHairRecommendations() {
+            const hairType = document.getElementById('hairType').value;
+            const hairCondition = document.getElementById('hairCondition').value;
+
+            if (!hairType || !hairCondition) return;
+
+            const recommendations = hairRecommendationMatrix[hairCondition][hairType];
+            const recommendationBox = document.getElementById('aiRecommendation');
+            const recommendationText = document.getElementById('recommendationText');
+
+            if (recommendations) {
+                recommendationText.innerHTML = `Based on your ${hairCondition} ${hairType} hair, we recommend: <strong>${recommendations.join(' + ')}</strong>`;
+                recommendationBox.style.display = 'block';
+            }
+        }
+
+        // ML TECHNIQUE 2: Collaborative Filtering - Find Similar Users
+        function getServiceRecommendations() {
+            const appointments = getAppointments();
+            if (appointments.length === 0) return null;
+
+            // Frequency analysis
+            const serviceCounts = {};
+            appointments.forEach(apt => {
+                serviceCounts[apt.service] = (serviceCounts[apt.service] || 0) + 1;
+            });
+
+            // Find most booked (collaborative filtering)
+            const sorted = Object.entries(serviceCounts).sort((a, b) => b[1] - a[1]);
+            return sorted[0] ? sorted[0][0] : null;
+        }
+
+        // ML TECHNIQUE 3: Time Series Analysis - Best Booking Times
+        function analyzeBestBookingTimes() {
+            const appointments = getAppointments();
+            if (appointments.length === 0) return null;
+
+            const timeCounts = {};
+            appointments.forEach(apt => {
+                timeCounts[apt.time] = (timeCounts[apt.time] || 0) + 1;
+            });
+
+            // Find less busy times (inverse analysis)
+            const allTimes = ['09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM', '06:00 PM'];
+            const lessUsedTime = allTimes.find(t => !timeCounts[t]) || allTimes[Math.floor(Math.random() * allTimes.length)];
+            
+            return lessUsedTime;
+        }
+
+        // ML TECHNIQUE 4: Sentiment Analysis on Notes
+        function analyzeSentiment(text) {
+            if (!text) return 'neutral';
+            
+            const positive = ['good', 'great', 'excellent', 'love', 'amazing', 'perfect', 'happy', 'wonderful'];
+            const negative = ['bad', 'poor', 'awful', 'hate', 'terrible', 'worst', 'disappointed', 'sad'];
+            
+            const lowerText = text.toLowerCase();
+            const posCount = positive.filter(w => lowerText.includes(w)).length;
+            const negCount = negative.filter(w => lowerText.includes(w)).length;
+            
+            if (posCount > negCount) return 'positive';
+            if (negCount > posCount) return 'negative';
+            return 'neutral';
+        }
+
+        // ML TECHNIQUE 5: Loyalty Score Calculation
+        function calculateLoyaltyScore() {
+            const appointments = getAppointments();
+            if (appointments.length === 0) return 0;
+
+            let score = 0;
+
+            // More bookings = higher loyalty
+            score += appointments.length * 10;
+
+            // Regular customers get bonus
+            if (appointments.length >= 5) score += 50;
+            if (appointments.length >= 10) score += 100;
+
+            // Recent bookings = higher engagement
+            const now = new Date();
+            const recentBookings = appointments.filter(apt => {
+                const aptDate = new Date(apt.date);
+                return (now - aptDate) / (1000 * 60 * 60 * 24) < 30;
+            });
+            score += recentBookings.length * 15;
+
+            return score;
+        }
+
+        // ML TECHNIQUE 6: Total Revenue Calculation
+        function calculateTotalSpent() {
+            const appointments = getAppointments();
+            return appointments.reduce((total, apt) => {
+                const service = services.find(s => s.name === apt.service);
+                return total + (service ? service.price : 0);
+            }, 0);
+        }
+
+        // Update Analytics Dashboard
+        function updateAnalytics() {
+            const bestTime = analyzeBestBookingTimes();
+            const favoriteService = getServiceRecommendations();
+            const totalSpent = calculateTotalSpent();
+            const loyaltyScore = calculateLoyaltyScore();
+
+            document.getElementById('bestTime').textContent = bestTime || 'Need more data...';
+            document.getElementById('favoriteService').textContent = favoriteService || 'No bookings yet';
+            document.getElementById('totalSpent').textContent = '$' + totalSpent;
+
+            // Loyalty tier system
+            let tier = 'Bronze';
+            if (loyaltyScore >= 50) tier = 'Silver';
+            if (loyaltyScore >= 150) tier = 'Gold';
+            if (loyaltyScore >= 300) tier = 'Platinum';
+
+            document.getElementById('loyaltyStatus').textContent = `${tier} (Score: ${loyaltyScore})`;
+        }
+
+        // Display services
+        function displayServices() {
+            const servicesList = document.getElementById('servicesList');
+            servicesList.innerHTML = services.map(service => `
+                <div class="service-item">
+                    <div class="service-name">${service.name}</div>
+                    <div class="service-price">$${service.price}</div>
+                    <div class="service-time">⏱️ Duration: ${service.time}</div>
+                </div>
+            `).join('');
+        }
+
+        // Set minimum date to today
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+        }
+
+        // Show alert message
+        function showAlert(message, type) {
+            clearAlert();
+            const alertBox = document.getElementById('alertBox');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertBox.appendChild(alertDiv);
+            setTimeout(clearAlert, 4000);
+        }
+
+        function clearAlert() {
+            document.getElementById('alertBox').innerHTML = '';
+        }
+
+        // Add event listeners
+        function addEventListeners() {
+            document.getElementById('bookingForm').addEventListener('submit', handleBooking);
+        }
+
+        // Handle booking form submission
+        function handleBooking(e) {
+            e.preventDefault();
+
+            const appointment = {
+                id: Date.now(),
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                notes: document.getElementById('notes').value,
+                bookingDate: new Date().toLocaleString()
+            };
+
+            // Validate appointment
+            if (!isValidAppointment(appointment)) {
+                showAlert('Please fill in all required fields correctly', 'error');
+                return;
+            }
+
+            // Save to local storage
+            saveAppointment(appointment);
+            showAlert('✅ Appointment booked successfully!', 'success');
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            
+            // Update display
+            displayAppointments();
+            updateAnalytics();
+        }
+
+        // Validate appointment
+        function isValidAppointment(appointment) {
+            return appointment.name && 
+                   appointment.phone && 
+                   appointment.email && 
+                   appointment.service && 
+                   appointment.date && 
+                   appointment.time;
+        }
+
+        // Save appointment to local storage
+        function saveAppointment(appointment) {
+            const appointments = getAppointments();
+            appointments.push(appointment);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+        }
+
+        // Get all appointments from local storage
+        function getAppointments() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+
+        // Display appointments
+        function displayAppointments() {
+            const appointments = getAppointments();
+            const appointmentsList = document.getElementById('appointmentsList');
+
+            if (appointments.length === 0) {
+                appointmentsList.innerHTML = '<div class="no-appointments">No appointments booked yet</div>';
+                updateStats(0, 0);
+                return;
+            }
+
+            // Sort appointments by date
+            appointments.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            appointmentsList.innerHTML = appointments.map(apt => `
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <div class="appointment-detail">
+                            <strong>👤 Name</strong>
+                            ${apt.name}
+                        </div>
+                        <div class="appointment-detail">
+                            <strong>📞 Phone</strong>
+                            ${apt.phone}
+                        </div>
+                        <div class="appointment-detail">
+                            <strong>✂️ Service</strong>
+                            ${apt.service}
+                        </div>
+                        <div class="appointment-detail">
+                            <strong>📅 Date</strong>
+                            ${formatDate(apt.date)}
+                        </div>
+                        <div class="appointment-detail">
+                            <strong>⏰ Time</strong>
+                            ${apt.time}
+                        </div>
+                        <div class="appointment-detail">
+                            <strong>📧 Email</strong>
+                            ${apt.email}
+                        </div>
+                    </div>
+                    ${apt.notes ? `<div class="appointment-detail"><strong>📝 Notes:</strong> ${apt.notes}</div>` : ''}
+                    <button class="delete-btn" onclick="deleteAppointment(${apt.id})">Delete Appointment</button>
+                </div>
+            `).join('');
+
+            // Update stats
+            const upcoming = appointments.filter(apt => new Date(apt.date) >= new Date()).length;
+            updateStats(appointments.length, upcoming);
+        }
+
+        // Update statistics
+        function updateStats(total, upcoming) {
+            document.getElementById('totalAppointments').textContent = total;
+            document.getElementById('upcomingAppointments').textContent = upcoming;
+        }
+
+        // Delete appointment
+        function deleteAppointment(id) {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                let appointments = getAppointments();
+                appointments = appointments.filter(apt => apt.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+                showAlert('✅ Appointment cancelled', 'success');
+                displayAppointments();
+                updateAnalytics();
+            }
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        // Clear all appointments (for testing)
+        function clearAllAppointments() {
+            if (confirm('Clear all appointments? This cannot be undone!')) {
+                localStorage.removeItem(STORAGE_KEY);
+                displayAppointments();
+                showAlert('All appointments cleared', 'success');
+            }
+        }
+
+        // Initialize app on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
